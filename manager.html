@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Guest complaints | Hampton Inn &amp; Suites Salida</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="manager">
+  <header class="bar">
+    <p class="hotel">Hampton Inn &amp; Suites <span>Salida, Colorado</span></p>
+    <button type="button" id="sign-out" hidden>Sign out</button>
+  </header>
+
+  <main id="sign-in">
+    <h1>Manager sign-in</h1>
+    <p class="notice" id="offline" hidden>This page isn't connected yet. Follow the setup steps in the README, or <a href="?demo=1">look around with sample complaints</a>.</p>
+    <form id="sign-in-form">
+      <div class="field">
+        <label for="passcode">Passcode</label>
+        <input id="passcode" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="notice" id="sign-in-error" role="alert" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+    </form>
+  </main>
+
+  <main id="board" hidden>
+    <p class="notice" id="demo-note" hidden>These are made-up sample complaints. Changes here aren't saved.</p>
+    <div class="board-head">
+      <h1>Guest complaints</h1>
+      <button type="button" class="secondary" id="refresh">Refresh</button>
+    </div>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+      <input type="search" id="search" placeholder="Search name, room or details" aria-label="Search complaints">
+    </div>
+    <p class="notice" id="board-error" role="alert" hidden></p>
+    <p id="empty" hidden></p>
+    <ul id="list"></ul>
+  </main>
+
+  <template id="complaint-template">
+    <li class="complaint">
+      <details>
+        <summary>
+          <span class="status"></span>
+          <span class="what"><strong class="category"></strong><span class="preview"></span></span>
+          <span class="who"></span>
+          <time></time>
+        </summary>
+        <div class="body">
+          <p class="details"></p>
+          <p class="contact"></p>
+          <p class="hint reference"></p>
+          <form class="update">
+            <div class="field">
+              <label>Status
+                <select name="status"><option>New</option><option>In progress</option><option>Resolved</option></select>
+              </label>
+            </div>
+            <div class="field">
+              <label>Private notes
+                <textarea name="notes" rows="3" maxlength="4000"></textarea>
+              </label>
+            </div>
+            <button type="submit" class="primary">Save changes</button>
+            <span class="saved" role="status"></span>
+          </form>
+        </div>
+      </details>
+    </li>
+  </template>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>

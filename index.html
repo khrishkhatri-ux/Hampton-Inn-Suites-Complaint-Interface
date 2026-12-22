@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Tell our manager | Hampton Inn &amp; Suites Salida</title>
+  <meta name="description" content="Had a problem during your stay in Salida? Tell the hotel's manager directly.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="guest">
+  <aside class="intro">
+    <p class="hotel">Hampton Inn &amp; Suites <span>Salida, Colorado</span></p>
+    <div class="intro-text">
+      <h1><span class="script">Not quite right?</span> Tell our manager.</h1>
+      <p>Your message goes straight to the manager of this hotel, so the person who can fix it hears it from you.</p>
+    </div>
+    <div class="desk">
+      <p>Need help right now? Call the front desk.</p>
+      <a href="tel:+17195397850">719-539-7850</a>
+      <p class="small">In an emergency, call 911.</p>
+    </div>
+  </aside>
+
+  <main>
+    <p class="notice" id="offline" hidden>This form isn't connected yet, so messages can't be sent. Please call the front desk at <a href="tel:+17195397850">719-539-7850</a>.</p>
+
+    <form id="complaint-form" novalidate>
+      <fieldset id="category-group">
+        <legend>What went wrong?</legend>
+        <div class="choices">
+          <label><input type="radio" name="category" value="Room or cleanliness" required><span>Room or cleanliness</span></label>
+          <label><input type="radio" name="category" value="Noise"><span>Noise</span></label>
+          <label><input type="radio" name="category" value="Heat, AC or plumbing"><span>Heat, AC or plumbing</span></label>
+          <label><input type="radio" name="category" value="Staff or service"><span>Staff or service</span></label>
+          <label><input type="radio" name="category" value="Breakfast"><span>Breakfast</span></label>
+          <label><input type="radio" name="category" value="Billing"><span>Billing</span></label>
+          <label><input type="radio" name="category" value="Wi-Fi or TV"><span>Wi-Fi or TV</span></label>
+          <label><input type="radio" name="category" value="Something else"><span>Something else</span></label>
+        </div>
+        <p class="error" id="category-error" hidden>Choose the closest match.</p>
+      </fieldset>
+
+      <fieldset id="staying-group">
+        <legend>Are you still at the hotel?</legend>
+        <div class="choices">
+          <label><input type="radio" name="staying" value="yes" required><span>Yes, I'm here now</span></label>
+          <label><input type="radio" name="staying" value="no"><span>No, I've checked out</span></label>
+        </div>
+        <p class="error" id="staying-error" hidden>Choose yes or no.</p>
+      </fieldset>
+
+      <div class="field">
+        <label for="details">What happened?</label>
+        <textarea id="details" name="details" rows="6" maxlength="4000" required aria-describedby="details-hint details-error"></textarea>
+        <p class="hint" id="details-hint">When and where it happened helps. Please leave out card numbers.</p>
+        <p class="error" id="details-error" hidden>Tell us what happened.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="room">Room number <span class="optional">optional</span></label>
+          <input id="room" name="room" maxlength="20" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="name">Your name <span class="optional">optional</span></label>
+          <input id="name" name="name" maxlength="100" autocomplete="name">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email <span class="optional">optional</span></label>
+          <input id="email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error" hidden>Check the email address, for example name@example.com.</p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="optional">optional</span></label>
+          <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+        </div>
+      </div>
+      <p class="hint">Leave an email or phone number if you'd like the manager to get back to you.</p>
+
+      <div class="trap" aria-hidden="true">
+        <label>Leave this empty <input name="hp_check" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <p class="notice" id="send-error" role="alert" hidden></p>
+      <button type="submit" class="primary">Send to the manager</button>
+      <p class="hint">Only this hotel's management receives this form. It is not sent to Hilton's corporate office or Hilton Guest Assistance.</p>
+    </form>
+
+    <section id="thanks" tabindex="-1" hidden>
+      <h2><span class="script">Thank you.</span> We have your message.</h2>
+      <p>Your reference number is <strong id="reference"></strong>. Mention it if you call or stop by the front desk.</p>
+      <p id="reply-note"></p>
+      <button type="button" class="secondary" id="another">Send another message</button>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/guest.js"></script>
+</body>
+</html>
